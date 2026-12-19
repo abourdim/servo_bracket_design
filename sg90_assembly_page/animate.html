@@ -63,16 +63,17 @@ const caps_C=[[0,'','The parts'],[3,'1','Slide the servo in, bottom first'],[6.4
 // ---- U-strap (design=u) ----
 const PIV_U=[0,5.2,-7.7];
 const EU={board:[0,0,30],servo:[30,0,-14],strap:[0,0,-36],m3a:[-8,30,26],m3b:[-8,-30,26],nuta:[-8,30,-26],nutb:[-8,-30,-26],horn:[34,0,-44]};
-const GAP=[0,0,-0.8];   // strap hangs a little low until the screws are tightened
+const SEAT=[0,0,-0.6];  // tightened: strap bears on the servo, ears stay 0.6 mm off the board (bracket_sg90_U.py, as fitted)
+const GAP=[0,0,-1.4];   // strap hangs a little low until the screws are tightened
 const parts_U=[
  {f:'u_board',c:0x1f6b46,op:.85,k:[[0,EU.board],[2.6,EU.board],[4,[0,0,0]]]},
  {f:'u_servo',c:0x2f6fd6,k:[[0,EU.servo],[4.2,EU.servo],[5.8,[0,0,0]]]},
  {f:'u_wires',c:0xff7a1a,k:[[0,EU.servo],[4.2,EU.servo],[5.8,[0,0,0]]],hot:[5.8,8.2]},
- {f:'u_bracket',c:0x2a2c31,k:[[0,EU.strap],[6,EU.strap],[8.4,GAP],[12.4,GAP],[13.6,[0,0,0]]]},
+ {f:'u_bracket',c:0x2a2c31,k:[[0,EU.strap],[6,EU.strap],[8.4,GAP],[12.4,GAP],[13.6,SEAT]]},
  {f:'m3_0',c:0xb9bec8,m:1,k:[[0,EU.m3a],[8.6,EU.m3a],[9.6,[0,0,16]],[11,[0,0,0]]]},
  {f:'m3_1',c:0xb9bec8,m:1,k:[[0,EU.m3b],[8.6,EU.m3b],[9.6,[0,0,16]],[11,[0,0,0]]]},
- {f:'u_nut_0',c:0xb9bec8,m:1,k:[[0,EU.nuta],[9,EU.nuta],[10,[0,0,-12]],[11.2,GAP],[12.4,GAP],[13.6,[0,0,0]]]},
- {f:'u_nut_1',c:0xb9bec8,m:1,k:[[0,EU.nutb],[9,EU.nutb],[10,[0,0,-12]],[11.2,GAP],[12.4,GAP],[13.6,[0,0,0]]]},
+ {f:'u_nut_0',c:0xb9bec8,m:1,k:[[0,EU.nuta],[9,EU.nuta],[10,[0,0,-12]],[11.2,GAP],[12.4,GAP],[13.6,SEAT]]},
+ {f:'u_nut_1',c:0xb9bec8,m:1,k:[[0,EU.nutb],[9,EU.nutb],[10,[0,0,-12]],[11.2,GAP],[12.4,GAP],[13.6,SEAT]]},
  {f:'u_horn',horn:1,c:0xf4f4f4,k:[[0,EU.horn],[14,EU.horn],[14.9,[14,0,0]],[15.8,[0,0,0]]]}
 ];
 const cams_U=[
@@ -83,7 +84,7 @@ const cams_U=[
  [21,[30,-125,-30],[5,0,-6]]];
 const caps_U=[[0,'','The parts'],[2.6,'1','Servo flat against the board bottom, shaft to the edge'],
  [6,'2','Slide the U-strap up around the servo'],[8.6,'3','2 \u00d7 M3 \u00d7 8 through board and ears, nuts below'],
- [12.2,'4','Tighten until the ears touch: 0.2 mm clamp'],[14,'5','Centre at 90\u00b0, then fit the horn'],
+ [12.2,'4','Tighten until snug: ears stay just off the board'],[14,'5','Centre at 90\u00b0, then fit the horn'],
  [16.4,'','Keep the board edge \u2264 10.6 mm from the holes']];
 const PIV=U?PIV_U:PIV_C,parts=U?parts_U:parts_C,cams=U?cams_U:cams_C,caps=U?caps_U:caps_C;
 const TITLE=U?'SG90 servo U-strap':'SG90 servo cradle',SUB=U?'Clamp under the board \u00b7 2 \u00d7 M3':'Under-board mount \u00b7 2 \u00d7 M3',SWEEP=U?16.6:18;

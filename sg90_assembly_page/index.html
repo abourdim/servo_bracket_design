@@ -108,7 +108,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
   <p style="max-width:68ch;margin:-6px 0 22px">Like the N20 metal U bracket: an 8 mm printed band wraps under the servo and clamps it flat against the board bottom. Same two M3 holes, 36 mm apart, so one board takes either design. No servo screws; the tabs sit just in front of the strap.</p>
   <figure style="margin-bottom:clamp(20px,3vw,40px)">
     <video src="sg90_ustrap_assembly_16x9.mp4" poster="u_poster.jpg" controls muted loop playsinline preload="metadata" width="1280" height="720" style="width:100%;height:auto;border-radius:12px;display:block;background:#0c2a6b"></video>
-    <figcaption>U-strap assembly, 22 seconds.</figcaption>
+    <figcaption>U-strap assembly, 22 seconds. The video shows the first version: do not tighten until the ears touch, stop when the servo is snug (step 4 below).</figcaption>
   </figure>
   <div class="grid">
    <figure>
@@ -122,8 +122,8 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
     <div class="rows">
      <div><span>Print the strap with the U shape flat on the bed<small>SG90_Ubracket.stl, 8 mm tall, no supports, 4 perimeters</small></span><span>1</span></div>
      <div><span>Lay the servo against the board bottom, shaft toward the edge<small>Tabs just in front of where the strap goes</small></span><span>2</span></div>
-     <div><span>Put the strap over it and fit 2 × M3 × 8 with nuts<small>Board 1.6 + ear 2.5 + nut 2.4 = 6.5 mm</small></span><span>3</span></div>
-     <div><span>Tighten until the ears touch the board<small>The strap is 0.2 mm shorter than the servo, so it clamps</small></span><span>4</span></div>
+     <div><span>Put the strap over it and fit 2 × M3 × 8 with nuts<small>Board 1.6 + gap 0.4 to 0.8 + ear 2.5 + nut 2.4 = about 7 mm</small></span><span>3</span></div>
+     <div><span>Tighten until the servo is held snug<small>The ears stay 0.4 to 0.8 mm off the board. That gap is the clamp, so do not close it</small></span><span>4</span></div>
     </div>
    </div>
   </div>
@@ -321,7 +321,7 @@ $('text').innerHTML=steps[0].h;
 </script>
 <script>
 {
-const rows=[['Plastic','mm³',3091,1317],['Shaft below board bottom','mm',8.35,6.1],['Board edge max from holes','mm',14.8,10.6]];
+const rows=[['Plastic','mm³',3091,1293],['Shaft below board bottom','mm',8.35,6.1],['Board edge max from holes','mm',14.8,10.6]];
 document.getElementById('cmp').innerHTML=rows.map(([n,u,a,b])=>{const m=Math.max(a,b);
  return `<div><p>${n}</p><div class="bar"><span>Cradle</span><i style="width:${a/m*100}%"></i><b>${a} ${u}</b></div><div class="bar u"><span>U-strap</span><i style="width:${b/m*100}%"></i><b>${b} ${u}</b></div></div>`}).join('');
 }

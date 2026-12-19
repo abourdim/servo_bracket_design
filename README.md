@@ -5,7 +5,7 @@ both with 2x M3 screws 36 mm apart, so one board takes either:
 
 - **Cradle** (`Servo_SG90_Bracket_M3`): front plate with a window, walls and floor; servo screwed by its tabs.
 - **U-strap** (`Servo_SG90_UBracket_M3`): like the N20 metal U bracket, an 8 mm band clamps the servo flat
-  against the board bottom. No servo screws, 1317 mm3 of plastic instead of 3091.
+  against the board bottom. No servo screws, 1293 mm3 of plastic instead of 3091.
 
 | Cradle | U-strap |
 |---|---|
@@ -24,6 +24,7 @@ Assembly guide (interactive 3D): https://claude.ai/artifact/78k1MVVofTP91ujaEKR6
 | `lightburn/` | Top-view templates 1:1 for each design (normal and 90 deg). Red = cut M3 holes, blue = engrave outline, green = info only |
 | `sg90_assembly_page/` | Source of the assembly web page (index.html, parts.json + parts.js, render) and `animate.html` (the video timeline) |
 | `video/` | Assembly animations, cradle (23 s) and U-strap (22 s): `_16x9.mp4` (1280x720), `_9x16.mp4` (1080x1920, reels), `.gif` (640 px), posters |
+| `jlcpcb/` | STEP files and settings to order both brackets in nylon from JLCPCB's 3D printing service, see `ORDER.md` |
 | `tools/record_server.py` | Local server that serves the page and saves recorded frames to `video/` |
 
 ## Key numbers
@@ -37,7 +38,9 @@ Assembly guide (interactive 3D): https://claude.ai/artifact/78k1MVVofTP91ujaEKR6
 | M3 screw | M3x8, no washer under the nut | M3x8 |
 | Servo screws | 2x M2 self-tappers (tab pilots D 1.8, 27.5 mm) | none |
 
-Cradle window 23.3 x 12.7 mm (0.25 mm a side). U-strap inside 23.2 x 12.0 mm (0.2 mm clamp on a 12.2 mm body).
+Cradle window 23.3 x 12.7 mm (0.25 mm a side). U-strap inside 23.2 x 11.4 mm, so it grips
+an 11.8 mm SG90 and a 12.2 mm MG90S even at the +-0.3 mm print tolerance of JLC3DP nylon. Tighten until snug: the ears
+stay 0.4 to 0.8 mm off the board, do not close that gap.
 Cradle M3 nut clears the tab boss by 0.56 mm, so no washer under it.
 
 ## Rebuild
@@ -73,4 +76,6 @@ After rebuilding the U-strap, run `cad/web_parts_U.py` in FreeCAD to refresh `pa
 - Measure your servo first (body, tab pitch, shaft offset): clones vary by +-0.3 mm.
 - The footprint is board-only like the N20 one: if the 3D model is hidden in KiCad, show unspecified models in the 3D viewer.
 - Print the U-strap with the U shape flat on the bed (8 mm tall), 4 perimeters.
+- The U-strap videos and GIF show the first version (tighten until the ears touch). The current strap is 0.6 mm shallower inside:
+  stop when the servo is snug.
 - Neither design is printed or test-fitted yet.

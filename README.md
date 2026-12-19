@@ -76,6 +76,4 @@ After rebuilding the U-strap, run `cad/web_parts_U.py` in FreeCAD to refresh `pa
 - Measure your servo first (body, tab pitch, shaft offset): clones vary by +-0.3 mm.
 - The footprint is board-only like the N20 one: if the 3D model is hidden in KiCad, show unspecified models in the 3D viewer.
 - Print the U-strap with the U shape flat on the bed (8 mm tall), 4 perimeters.
-- The U-strap videos and GIF show the first version (tighten until the ears touch). The current strap is 0.6 mm shallower inside:
-  stop when the servo is snug.
 - Neither design is printed or test-fitted yet.

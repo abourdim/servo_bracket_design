@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  SG90 / MG90S / FS90R under-board cradle (Servo_SG90_Bracket_M3), top view, 1:1 in mm, rotated 90 deg.
+  Origin = midpoint of the M3 holes. From footprint SERVO:Servo_SG90_Bracket_M3 and bracket_sg90.py.
+  RED   #FF0000 = cut: 2 x M3 mounting holes, D 3.2 mm, 36 mm apart.
+  BLUE  #0000FF = bracket top-face outline (U: front plate + two ears) and centre cross:
+                  score/engrave as a placement guide, or switch that layer off.
+  GREEN #00A000 = info only, do not cut: servo case under the plate, shaft axis, and the
+                  max board edge (horn sweep reaches above the board past this line).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="50mm" height="36mm" viewBox="-25 -15 50 36">
+  <g id="cut_holes" style="stroke:#FF0000;stroke-width:0.05mm;fill:none">
+    <circle cx="18" cy="0" r="1.6"/>
+    <circle cx="-18" cy="0" r="1.6"/>
+  </g>
+  <g id="outline_guide" style="stroke:#0000FF;stroke-width:0.05mm;fill:none">
+    <path d="M 22.5 -5.5 L 22.5 8.5 L -22.5 8.5 L -22.5 -5.5 L -11.65 -5.5 L -11.65 5.5 L 11.65 5.5 L 11.65 -5.5 Z"/>
+    <path d="M 0 -2 L 0 2 M 2 0 L -2 0"/>
+  </g>
+  <g id="info_servo" style="stroke:#00A000;stroke-width:0.05mm;fill:none">
+    <path d="M 11.1 -7.4 L 11.1 15.3 L -11.1 15.3 L -11.1 -7.4 Z"/>
+    <path d="M 5.2 15.3 L 5.2 20"/>
+    <path d="M 24 14.8 L -24 14.8"/>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+# Local Claude / editor settings
+.claude/
+
+# Python / FreeCAD
+__pycache__/
+*.FCStd1
+*.FCBak
+
+# Animation frames (rendered by tools/record_server.py, encoded into video/*.mp4)
+video/*.png
+
+# KiCad local files
+*-backups/
+fp-info-cache
+*.kicad_prl
+*.lck

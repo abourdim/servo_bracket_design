@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SG90 cradle animation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0c2a6b;color:#fff;font:16px Barlow,sans-serif}
+#out{display:block;max-width:100%;max-height:100vh;margin:0 auto}
+#gl{position:absolute;left:-99999px}
+#st{position:fixed;left:8px;bottom:6px;font-size:13px;color:#bcd0ff}
+</style>
+</head>
+<body>
+<canvas id="out"></canvas>
+<div id="st">Loading…</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="parts.js"></script>
+<script>
+{
+// ?rec=1 renders every frame and POSTs PNGs to /save (tools/record_server.py); ?fmt=tall for 9:16
+const q=new URLSearchParams(location.search);
+const REC=q.get('rec')==='1',TALL=q.get('fmt')==='tall',U=q.get('design')==='u';   // ?design=u for the U-strap
+const W=TALL?1080:1280,H=TALL?1920:720,FPS=30,T=U?21:22;
+const out=document.getElementById('out'),st=document.getElementById('st');
+out.width=W;out.height=H;
+const ctx=out.getContext('2d');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.setPixelRatio(1);R.setSize(W,H,false);R.domElement.id='gl';document.body.append(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(TALL?40:30,W/H,1,3000);C.up.set(0,0,1);
+if(TALL)C.setViewOffset(W,H,0,-H*.13,W,H);   // centre the model between title and caption
+S.add(new THREE.HemisphereLight(0xe8f0ff,0x30384a,.75));
+const L1=new THREE.DirectionalLight(0xffffff,.85);L1.position.set(60,-40,90);S.add(L1);
+const L2=new THREE.DirectionalLight(0xffffff,.35);L2.position.set(-50,60,-60);S.add(L2);
+const PIV_C=[0,5.2,-9.95];   // servo shaft axis (along X)
+// part: colour, keyframes [time, [x,y,z]] (offset from assembled position)
+const E={board:[0,0,34],servo:[38,0,0],m2a:[56,6,0],m2b:[56,-6,0],m3a:[-8,30,26],m3b:[-8,-30,26],nuta:[-8,30,-22],nutb:[-8,-30,-22],horn:[62,0,0]};
+const parts_C=[
+ {f:'board',c:0x1f6b46,op:.85,k:[[0,E.board],[12,E.board],[14,[0,0,0]]]},
+ {f:'bracket',c:0x2a2c31,k:[[0,[0,0,0]]]},
+ {f:'servo',c:0x2f6fd6,k:[[0,E.servo],[3,E.servo],[4.4,[30,0,0]],[6,[0,0,0]]]},
+ {f:'wires',c:0xff7a1a,k:[[0,E.servo],[3,E.servo],[4.4,[30,0,0]],[6,[0,0,0]]],hot:[9,11.5]},
+ {f:'m2_0',c:0xb9bec8,m:1,k:[[0,E.m2a],[6.4,E.m2a],[7.4,[12,0,0]],[8.6,[0,0,0]]]},
+ {f:'m2_1',c:0xb9bec8,m:1,k:[[0,E.m2b],[6.4,E.m2b],[7.4,[12,0,0]],[8.6,[0,0,0]]]},
+ {f:'m3_0',c:0xb9bec8,m:1,k:[[0,E.m3a],[12.6,E.m3a],[13.6,[0,0,18]],[15,[0,0,0]]]},
+ {f:'m3_1',c:0xb9bec8,m:1,k:[[0,E.m3b],[12.6,E.m3b],[13.6,[0,0,18]],[15,[0,0,0]]]},
+ {f:'nut_0',c:0xb9bec8,m:1,k:[[0,E.nuta],[13,E.nuta],[13.9,[0,0,-12]],[15.2,[0,0,0]]]},
+ {f:'nut_1',c:0xb9bec8,m:1,k:[[0,E.nutb],[13,E.nutb],[13.9,[0,0,-12]],[15.2,[0,0,0]]]},
+ {f:'horn',horn:1,c:0xf4f4f4,k:[[0,E.horn],[15.6,E.horn],[16.4,[14,0,0]],[17.4,[0,0,0]]]}
+];
+const cams_C=[ // [time, camera, target]
+ [0,[170,-165,110],[8,0,-2]],[2.6,[140,-120,72],[8,0,-5]],
+ [6,[100,-62,30],[8,0,-9]],[8.6,[88,-44,16],[8,0,-9]],
+ [9.6,[-62,-92,-46],[-3,-10,-10]],[11.6,[-62,-92,-46],[-3,-10,-10]],
+ [12.6,[92,-108,-74],[0,0,-4]],[15.2,[92,-100,-60],[0,0,-6]],
+ [16,[96,-78,-8],[12,0,-9]],[17.6,[92,-70,-4],[12,0,-9]],
+ [22,[30,-125,-26],[8,0,-9]]];
+const caps_C=[[0,'','The parts'],[3,'1','Slide the servo in, bottom first'],[6.4,'2','Screw the tabs: servo’s own M2 screws'],
+ [9,'3','Cable leaves past the short wall'],[12.2,'4','Fix under the board: 2 × M3 × 8 + nuts'],
+ [15.6,'5','Centre at 90°, then fit the horn'],[18,'','Keep the board edge ≤ 14.8 mm from the holes']];
+
+// ---- U-strap (design=u) ----
+const PIV_U=[0,5.2,-7.7];
+const EU={board:[0,0,30],servo:[30,0,-14],strap:[0,0,-36],m3a:[-8,30,26],m3b:[-8,-30,26],nuta:[-8,30,-26],nutb:[-8,-30,-26],horn:[34,0,-44]};
+const GAP=[0,0,-0.8];   // strap hangs a little low until the screws are tightened
+const parts_U=[
+ {f:'u_board',c:0x1f6b46,op:.85,k:[[0,EU.board],[2.6,EU.board],[4,[0,0,0]]]},
+ {f:'u_servo',c:0x2f6fd6,k:[[0,EU.servo],[4.2,EU.servo],[5.8,[0,0,0]]]},
+ {f:'u_wires',c:0xff7a1a,k:[[0,EU.servo],[4.2,EU.servo],[5.8,[0,0,0]]],hot:[5.8,8.2]},
+ {f:'u_bracket',c:0x2a2c31,k:[[0,EU.strap],[6,EU.strap],[8.4,GAP],[12.4,GAP],[13.6,[0,0,0]]]},
+ {f:'m3_0',c:0xb9bec8,m:1,k:[[0,EU.m3a],[8.6,EU.m3a],[9.6,[0,0,16]],[11,[0,0,0]]]},
+ {f:'m3_1',c:0xb9bec8,m:1,k:[[0,EU.m3b],[8.6,EU.m3b],[9.6,[0,0,16]],[11,[0,0,0]]]},
+ {f:'u_nut_0',c:0xb9bec8,m:1,k:[[0,EU.nuta],[9,EU.nuta],[10,[0,0,-12]],[11.2,GAP],[12.4,GAP],[13.6,[0,0,0]]]},
+ {f:'u_nut_1',c:0xb9bec8,m:1,k:[[0,EU.nutb],[9,EU.nutb],[10,[0,0,-12]],[11.2,GAP],[12.4,GAP],[13.6,[0,0,0]]]},
+ {f:'u_horn',horn:1,c:0xf4f4f4,k:[[0,EU.horn],[14,EU.horn],[14.9,[14,0,0]],[15.8,[0,0,0]]]}
+];
+const cams_U=[
+ [0,[170,-165,110],[6,0,-8]],[2.6,[150,-140,70],[6,0,-6]],
+ [5.8,[105,-115,-55],[3,0,-7]],[8.4,[80,-100,-70],[0,0,-8]],
+ [11.2,[70,-95,-55],[0,0,-6]],[12.2,[38,-70,-26],[0,-16,-4]],[13.8,[38,-70,-26],[0,-16,-4]],
+ [14.6,[95,-75,-12],[10,0,-6]],[16.2,[90,-68,-8],[10,0,-6]],
+ [21,[30,-125,-30],[5,0,-6]]];
+const caps_U=[[0,'','The parts'],[2.6,'1','Servo flat against the board bottom, shaft to the edge'],
+ [6,'2','Slide the U-strap up around the servo'],[8.6,'3','2 \u00d7 M3 \u00d7 8 through board and ears, nuts below'],
+ [12.2,'4','Tighten until the ears touch: 0.2 mm clamp'],[14,'5','Centre at 90\u00b0, then fit the horn'],
+ [16.4,'','Keep the board edge \u2264 10.6 mm from the holes']];
+const PIV=U?PIV_U:PIV_C,parts=U?parts_U:parts_C,cams=U?cams_U:cams_C,caps=U?caps_U:caps_C;
+const TITLE=U?'SG90 servo U-strap':'SG90 servo cradle',SUB=U?'Clamp under the board \u00b7 2 \u00d7 M3':'Under-board mount \u00b7 2 \u00d7 M3',SWEEP=U?16.6:18;
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+function at(k,t){ // keyframe interpolation
+ if(t<=k[0][0])return k[0][1];
+ for(let i=1;i<k.length;i++)if(t<=k[i][0]){const a=k[i-1],b=k[i],e=ease((t-a[0])/(b[0]-a[0]));return a[1].map((v,j)=>v+(b[1][j]-v)*e)}
+ return k[k.length-1][1];
+}
+function camAt(t){
+ for(let i=1;i<cams.length;i++)if(t<=cams[i][0]){const a=cams[i-1],b=cams[i],e=ease((t-a[0])/(b[0]-a[0]));
+  return[a[1].map((v,j)=>v+(b[1][j]-v)*e),a[2].map((v,j)=>v+(b[2][j]-v)*e)]}
+ const l=cams[cams.length-1];return[l[1],l[2]];
+}
+function draw(t){
+ parts.forEach(p=>{
+  const o=at(p.k,t);p.obj.position.set(...o);
+  if(p.hot)p.obj.children[0].material.emissive.setHex(t>p.hot[0]&&t<p.hot[1]?0x8a3000:0);
+ });
+ const horn=parts.find(p=>p.horn).obj;
+ horn.children[0].rotation.x=t>SWEEP?Math.sin((t-SWEEP)*2.4)*1.0:0;   // servo sweeping
+ const [cp,ct]=camAt(t),f=TALL?1.45:1;
+ C.position.set(...cp.map((v,j)=>ct[j]+(v-ct[j])*f));C.lookAt(...ct);
+ R.render(S,C);
+ const g=ctx.createRadialGradient(W*.3,H*.2,0,W*.3,H*.2,Math.max(W,H)*1.1);g.addColorStop(0,'#2a63d0');g.addColorStop(1,'#0c2a6b');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.drawImage(R.domElement,0,0);
+ const s=TALL?1.6:1,pad=36*s;
+ ctx.fillStyle='#fff';ctx.font=`700 ${34*s}px "Barlow Condensed",sans-serif`;ctx.textBaseline='top';
+ ctx.fillText(TITLE,pad,pad);
+ ctx.fillStyle='#c9d6f5';ctx.font=`500 ${18*s}px Barlow,sans-serif`;ctx.fillText(SUB,pad,pad+42*s);
+ let c=caps[0];for(const x of caps)if(t>=x[0])c=x;
+ const a=Math.min(1,(t-c[0])/.4);ctx.globalAlpha=a;
+ const bh=86*s,by=H-bh-pad;
+ ctx.fillStyle='rgba(8,24,64,.78)';ctx.beginPath();ctx.roundRect(pad,by,W-2*pad,bh,14*s);ctx.fill();
+ let x=pad+24*s;ctx.textBaseline='middle';
+ if(c[1]){ctx.fillStyle='#ff7a1a';ctx.beginPath();ctx.arc(x+20*s,by+bh/2,20*s,0,7);ctx.fill();
+  ctx.fillStyle='#1b0d00';ctx.font=`700 ${26*s}px "Barlow Condensed",sans-serif`;ctx.textAlign='center';ctx.fillText(c[1],x+20*s,by+bh/2+1);ctx.textAlign='left';x+=56*s}
+ ctx.fillStyle='#fff';ctx.font=`700 ${(TALL?30:34)*s}px "Barlow Condensed",sans-serif`;
+ ctx.fillText(c[2],x,by+bh/2,W-2*pad-(x-pad)-20*s);
+ ctx.globalAlpha=1;
+}
+async function start(d){
+ parts.forEach(p=>{
+  let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(d[p.f].v,3));g.setIndex(d[p.f].f);
+  g=g.toNonIndexed();
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:p.c,metalness:p.m?.6:.05,roughness:p.m?.35:.6,transparent:!!p.op,opacity:p.op||1}));
+  const grp=new THREE.Group();
+  if(p.horn){g.translate(-PIV[0],-PIV[1],-PIV[2]);m.position.set(...PIV)}
+  g.computeVertexNormals();grp.add(m);S.add(grp);p.obj=grp;
+ });
+ await document.fonts.load('700 34px "Barlow Condensed"');await document.fonts.load('500 18px Barlow');
+ if(!REC){st.textContent='Preview (add ?rec=1 to record, &fmt=tall for 9:16)';const t0=performance.now();
+  const loop=now=>{draw(((now-t0)/1000)%(T+1.5));requestAnimationFrame(loop)};requestAnimationFrame(loop);return}
+ const name=(U?'u_':'')+(TALL?'tall':'wide'),N=Math.round(T*FPS)+FPS;   // +1 s hold at the end
+ for(let i=0;i<N;i++){
+  draw(Math.min(T,i/FPS));
+  const b=await new Promise(r=>out.toBlob(r,'image/png'));
+  await fetch(`/save?name=${name}_${String(i).padStart(4,'0')}.png`,{method:'POST',body:b});
+  st.textContent=`Recording ${i+1}/${N}`;
+ }
+ document.title='DONE '+name;st.textContent='Done: '+N+' frames';
+}
+(window.PARTS?Promise.resolve(window.PARTS):fetch('parts.json').then(r=>r.json())).then(start).catch(e=>st.textContent='Error: '+e);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "SERVO")(type "KiCad")(uri "${KIPRJMOD}/lib/SERVO.kicad_sym")(options "")(descr "SG90 micro servo"))
+)

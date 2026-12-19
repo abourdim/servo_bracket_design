@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  SG90 / MG90S / FS90R U-strap (Servo_SG90_UBracket_M3), top view, 1:1 in mm.
+  Origin = midpoint of the M3 holes. Same holes as the cradle (Servo_SG90_Bracket_M3).
+  RED   #FF0000 = cut: 2 x M3 mounting holes, D 3.2 mm, 36 mm apart.
+  BLUE  #0000FF = strap ears that touch the board, and centre cross: placement guide, or switch off.
+  GREEN #00A000 = info only, do not cut: servo case, shaft axis, max board edge (x = 10.6 mm).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="36mm" height="50mm" viewBox="-15 -25 36 50">
+  <g id="cut_holes" style="stroke:#FF0000;stroke-width:0.05mm;fill:none">
+    <circle cx="0" cy="-18" r="1.6"/>
+    <circle cx="0" cy="18" r="1.6"/>
+  </g>
+  <g id="outline_guide" style="stroke:#0000FF;stroke-width:0.05mm;fill:none">
+    <path d="M -4 -22 L 4 -22 L 4 -11.6 L -4 -11.6 Z M -4 11.6 L 4 11.6 L 4 22 L -4 22 Z"/>
+    <path d="M -2 0 L 2 0 M 0 -2 L 0 2"/>
+  </g>
+  <g id="info_servo" style="stroke:#00A000;stroke-width:0.05mm;fill:none">
+    <path d="M -11.6 -11.1 L 11.1 -11.1 L 11.1 11.1 L -11.6 11.1 Z"/>
+    <path d="M 11.1 -5.2 L 16 -5.2"/>
+    <path d="M 10.6 -24 L 10.6 24"/>
+  </g>
+</svg>

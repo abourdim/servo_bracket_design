@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SG90 servo cradle assembly</title>
+<meta name="claude:search" content="Step-by-step assembly guide for a 3D-printed cradle that hangs an SG90, MG90S or FS90R micro servo under a robot board with two M3 screws. An interactive 3D viewer animates each step: servo into the window, tab screws, cable routing, board mounting and horn, and a 22-second video plays the whole sequence. A simpler U-strap clamp with the same holes is compared beside it, with its own assembly video. Also lists hardware, print settings, KiCad footprint rules and the LightBurn drilling template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --blue:#1546a8;--deep:#0c2a6b;--orange:#ff7a1a;
+ --bg:light-dark(#ffffff,#0d1222);--ink:light-dark(#141821,#e8ecf5);--mute:light-dark(#5a6275,#9aa4bb);
+ --line:light-dark(#dfe3ec,#26304a);--card:light-dark(#f3f6fc,#151c31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+h3{font-size:22px}
+a{color:inherit}
+code{font:14px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--deep);color:#fff;padding-bottom:0}
+.hero p.lede{color:#c9d6f5;max-width:62ch;margin:12px 0 22px;font-size:17px}
+.stage{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:0;background:var(--blue);border-radius:14px 14px 0 0;overflow:hidden}
+#view{position:relative;height:min(62vh,560px);min-height:340px;background:radial-gradient(120% 90% at 30% 20%,#2a63d0,#0f3584)}
+#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:absolute;inset:auto 16px 14px;color:#dbe6ff;font-size:14px}
+.hint{position:absolute;top:12px;left:14px;font-size:13px;color:#bcd0ff}
+.panel{padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;background:#0f3584}
+.count{font:600 15px Barlow,sans-serif;color:#ffb27a}
+.panel h3{font-size:30px;color:#fff}
+#text{color:#e3ebff;font-size:16px}
+#text ul{margin:8px 0 0;padding-left:20px}
+#text li{margin:4px 0}
+#text b{color:#fff}
+.nav{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+button{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 20px;border-radius:10px;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+#prev{background:#2b5cc4;color:#fff}
+#next{background:var(--orange);color:#1b0d00;flex:1}
+button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{min-height:44px;min-width:44px;padding:0;background:#24519f;color:#cfe0ff;font-size:15px}
+.dots button[aria-current=true]{background:#fff;color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.rows span:last-child{font-weight:600;text-align:right}
+.rows small{display:block;color:var(--mute);font-size:14px}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:28px}
+.key div{background:var(--card);border-radius:12px;padding:16px}
+.key b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--blue)}
+:root[data-theme=dark] .key b{color:#7fa8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .key b{color:#7fa8ff}}
+.key b.warn{color:var(--orange)!important}
+.key span{font-size:14px;color:var(--mute)}
+figure{margin:0}
+figure img,figure svg{width:100%;height:auto;display:block;border-radius:12px;background:#fff}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.files{display:grid;gap:8px}
+.files div{background:var(--card);border-radius:10px;padding:12px 14px}
+.files b{display:block;font-weight:600}
+.alt{background:var(--card)}
+.cmp{display:grid;gap:14px}
+.cmp p{margin:0 0 4px;font-weight:600}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--blue)}
+.bar.u i{background:var(--orange)}
+.bar b{font-weight:600}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}#view{height:52vh}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="wrap">
+  <h1>SG90 servo cradle assembly</h1>
+  <p class="lede">A printed cradle that hangs an SG90, MG90S or FS90R servo under the board, like the N20 bracket: two M3 screws to the board, shaft horizontal, horn just past the board edge.</p>
+  <div class="stage">
+   <div id="view"><span class="hint">Drag to turn · scroll or pinch to zoom</span><div id="load">Loading 3D parts…</div></div>
+   <div class="panel">
+    <div class="count" id="count">Step 0 of 6</div>
+    <h3 id="title">Check the parts</h3>
+    <div id="text"></div>
+    <div class="dots" id="dots"></div>
+    <div class="nav"><button id="prev">Previous</button><button id="next">Next step</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="video">
+ <div class="wrap">
+  <h2>The whole assembly in 22 seconds</h2>
+  <video src="sg90_cradle_assembly_16x9.mp4" poster="poster.jpg" controls muted loop playsinline preload="metadata" width="1280" height="720" style="width:100%;height:auto;border-radius:12px;display:block;background:#0c2a6b"></video>
+ </div>
+</section>
+
+<section class="band alt" id="ustrap">
+ <div class="wrap">
+  <h2>Simpler option: the U-strap</h2>
+  <p style="max-width:68ch;margin:-6px 0 22px">Like the N20 metal U bracket: an 8 mm printed band wraps under the servo and clamps it flat against the board bottom. Same two M3 holes, 36 mm apart, so one board takes either design. No servo screws; the tabs sit just in front of the strap.</p>
+  <figure style="margin-bottom:clamp(20px,3vw,40px)">
+    <video src="sg90_ustrap_assembly_16x9.mp4" poster="u_poster.jpg" controls muted loop playsinline preload="metadata" width="1280" height="720" style="width:100%;height:auto;border-radius:12px;display:block;background:#0c2a6b"></video>
+    <figcaption>U-strap assembly, 22 seconds.</figcaption>
+  </figure>
+  <div class="grid">
+   <figure>
+    <img src="u_under.jpg" alt="KiCad 3D render from below: a narrow black U-strap clamping the blue SG90 flat under a green board, cable leaving at the back" width="1100" height="786">
+    <figcaption>KiCad 3D check with the Servo_SG90_UBracket_M3 footprint.</figcaption>
+   </figure>
+   <div>
+    <h3 style="margin-bottom:12px">Cradle vs U-strap</h3>
+    <div class="cmp" id="cmp"></div>
+    <h3 style="margin:26px 0 8px">Fit it</h3>
+    <div class="rows">
+     <div><span>Print the strap with the U shape flat on the bed<small>SG90_Ubracket.stl, 8 mm tall, no supports, 4 perimeters</small></span><span>1</span></div>
+     <div><span>Lay the servo against the board bottom, shaft toward the edge<small>Tabs just in front of where the strap goes</small></span><span>2</span></div>
+     <div><span>Put the strap over it and fit 2 × M3 × 8 with nuts<small>Board 1.6 + ear 2.5 + nut 2.4 = 6.5 mm</small></span><span>3</span></div>
+     <div><span>Tighten until the ears touch the board<small>The strap is 0.2 mm shorter than the servo, so it clamps</small></span><span>4</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="hardware">
+ <div class="wrap grid">
+  <div>
+   <h2>What you need</h2>
+   <div class="rows">
+    <div><span>Printed cradle<small>SG90_bracket.stl</small></span><span>1</span></div>
+    <div><span>SG90, MG90S or FS90R micro servo<small>FS90R for a wheel, SG90 / MG90S for an arm</small></span><span>1</span></div>
+    <div><span>Servo tab screws, M2 self-tapping<small>The two long screws in the servo bag</small></span><span>2</span></div>
+    <div><span>M3 × 8 screw<small>Board 1.6 + ear 3.0 + nut 2.4 = 7 mm</small></span><span>2</span></div>
+    <div><span>M3 hex nut<small>5.5 mm across flats. No washer: the nut clears the tab boss by only 0.56 mm</small></span><span>2</span></div>
+    <div><span>Servo horn<small>From the servo bag, or a wheel for the FS90R</small></span><span>1</span></div>
+   </div>
+  </div>
+  <div>
+   <h2>Print settings</h2>
+   <div class="rows">
+    <div><span>Orientation<small>Ears flat on the bed, front plate standing up, no supports</small></span><span>As modelled, upside down</span></div>
+    <div><span>Material</span><span>PLA or PETG</span></div>
+    <div><span>Layer height</span><span>0.2 mm</span></div>
+    <div><span>Walls<small>The tab bosses and ears take the servo torque</small></span><span>4 perimeters</span></div>
+    <div><span>Infill</span><span>40–100 %</span></div>
+    <div><span>Pilot holes<small>Run a 1.8 mm drill through if they print tight</small></span><span>Ø 1.8 mm</span></div>
+    <div><span>Fit check<small>Window 23.3 × 12.7 mm for a 22.8 × 12.2 mm body; measure your servo</small></span><span>0.25 mm a side</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="board">
+ <div class="wrap">
+  <h2>On the board</h2>
+  <div class="key">
+   <div><b>36 mm</b><span>Between the two Ø 3.2 mm holes</span></div>
+   <div><b class="warn">14.8 mm</b><span>Max board edge, from the hole line toward the horn</span></div>
+   <div><b>8.35 mm</b><span>Shaft axis below the board bottom</span></div>
+   <div><b>5.2 mm</b><span>Shaft offset from the hole centre, away from the cable</span></div>
+  </div>
+  <div class="grid">
+   <figure>
+    <svg viewBox="-17 -26 40 52" role="img" aria-label="Top view template: two red M3 holes 36 mm apart, blue bracket outline, green servo outline and board edge limit">
+     <rect x="-17" y="-26" width="40" height="52" fill="#fff"/>
+     <g fill="none" stroke-width=".25">
+      <g stroke="#00A000"><path d="M -7.4 -11.1 L 15.3 -11.1 L 15.3 11.1 L -7.4 11.1 Z"/><path d="M 15.3 -5.2 L 20 -5.2"/><path d="M 14.8 -24 L 14.8 24" stroke-dasharray="1 .8"/></g>
+      <g stroke="#0000FF"><path d="M -5.5 -22.5 L 8.5 -22.5 L 8.5 22.5 L -5.5 22.5 L -5.5 11.65 L 5.5 11.65 L 5.5 -11.65 L -5.5 -11.65 Z"/><path d="M -2 0 L 2 0 M 0 -2 L 0 2"/></g>
+      <g stroke="#FF0000" stroke-width=".35"><circle cx="0" cy="-18" r="1.6"/><circle cx="0" cy="18" r="1.6"/></g>
+     </g>
+     <g font-family="Barlow,sans-serif" font-size="2.2" fill="#333">
+      <text x="2.6" y="-17.3">M3</text><text x="2.6" y="18.7">M3</text>
+      <text x="16" y="-21" fill="#007a00">board edge max</text>
+      <text x="16" y="-6" fill="#007a00">shaft</text>
+     </g>
+    </svg>
+    <figcaption>LightBurn template, top view at 1:1 (lightburn_sg90_bracket_m3.svg). Red: cut. Blue: engrave as a placement guide. Green: information only.</figcaption>
+   </figure>
+   <figure>
+    <img src="kicad_under.jpg" alt="KiCad 3D render from below: the black cradle under a green board, the blue SG90 inside it, its cable leaving past the short wall" width="1100" height="787">
+    <figcaption>KiCad 3D check with the Servo_SG90_Bracket_M3 footprint: no clash between the bracket and the servo model.</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="files">
+ <div class="wrap grid">
+  <div>
+   <h2>Files</h2>
+   <div class="files">
+    <div><b>CAD script, STEP, STL</b><code>~/snap/freecad/common/sg90work/</code></div>
+    <div><b>KiCad symbol, footprint, 3D models</b><code>16_workshop/01_kicad/100_lib/00_under_validation_claude/SERVO_kicad_lib/</code></div>
+    <div><b>LightBurn templates</b><code>00_under_validation_claude/lightburn_sg90_bracket_m3.svg</code> and the <code>_90deg</code> version</div>
+   </div>
+  </div>
+  <div>
+   <h2>Before you print a batch</h2>
+   <div class="rows">
+    <div><span>Measure the servo body, tab hole pitch and shaft offset<small>Clones vary by ±0.3 mm. Change the values at the top of bracket_sg90.py</small></span><span>Calipers</span></div>
+    <div><span>Centre the servo before fitting the horn<small>Send 1.5 ms (90°) and press the horn on pointing where you want the middle</small></span><span>90°</span></div>
+    <div><span>KiCad shows the 3D model<small>The footprint is board-only, like the N20 one: turn on unspecified models in the 3D viewer if it is hidden</small></span><span>View</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="parts.js"></script>
+<script>
+{
+const steps=[
+ {t:'Check the parts',cam:[75,-75,45],at:[4,0,-6],
+  h:'<p>Lay everything out. The cradle is printed in one piece: front plate with the servo window, two side walls, a floor and two ears with M3 holes.</p><ul><li>The <b>-Y wall is shorter</b> at the back: that is where the servo cable leaves.</li><li>Keep the long servo screws from the servo bag; the short ones are for the horn.</li></ul>'},
+ {t:'Clean the print',cam:[60,-38,12],at:[4,0,-10],
+  h:'<p>Look through the front plate window.</p><ul><li>Remove any stringing from the window edges so the body slides in without force.</li><li>Run a <b>1.8 mm drill</b> by hand through the two pilot holes beside the window.</li></ul>'},
+ {t:'Slide the servo in',cam:[78,-48,22],at:[10,0,-10],
+  h:'<p>Push the servo in from the front, <b>bottom first</b>, shaft toward you and on the <b>+Y side</b> (away from the short wall).</p><ul><li>Feed the cable and connector through the window first, then the body.</li><li>Stop when both tabs sit flat on the front plate.</li></ul>'},
+ {t:'Screw the tabs',cam:[58,-26,6],at:[8,0,-10],
+  h:'<p>Drive the two long self-tapping screws through the tab holes into the bosses behind the plate.</p><ul><li>Snug, not tight: over-driving strips plastic threads.</li><li>The tabs should not bend; if they do, stop turning.</li></ul>'},
+ {t:'Route the cable',cam:[-40,-62,-28],at:[-3,-12,-10],
+  h:'<p>The cable leaves the end of the servo opposite the shaft, right behind the <b>short -Y wall</b>.</p><ul><li>Lead it backward along the floor, away from the horn.</li><li>Plug it into the 3-pin servo header: brown GND, red V+, orange signal.</li></ul>'},
+ {t:'Fix it under the board',cam:[55,-62,-48],at:[0,0,-6],
+  h:'<p>Hold the cradle under the board, ears against the board bottom.</p><ul><li>Put an <b>M3 × 8</b> screw down through each board hole and ear.</li><li>Add an <b>M3 nut</b> under each ear and tighten.</li><li>The front plate lines up with the board edge side.</li></ul>'},
+ {t:'Centre and fit the horn',cam:[62,-52,-4],at:[14,0,-9],
+  h:'<p>Power the servo and send <b>1.5 ms (90°)</b>, then press the horn onto the shaft and fix it with the small screw.</p><ul><li>The horn sweep reaches above the board bottom: keep the board edge at <b>14.8 mm or less</b> from the hole line.</li><li>For an FS90R, fit the wheel instead.</li></ul>'}
+];
+const parts=[
+ {f:'board',c:0x1f6b46,op:.82,step:5,ex:[0,0,26]},
+ {f:'bracket',c:0x2a2c31,step:1,ex:[0,0,0]},
+ {f:'servo',c:0x2f6fd6,step:2,ex:[34,0,0]},
+ {f:'wires',c:0xff7a1a,step:2,ex:[34,0,0],hot:4},
+ {f:'m2_0',c:0xb9bec8,m:1,step:3,ex:[16,0,0]},
+ {f:'m2_1',c:0xb9bec8,m:1,step:3,ex:[16,0,0]},
+ {f:'m3_0',c:0xb9bec8,m:1,step:5,ex:[0,0,22]},
+ {f:'m3_1',c:0xb9bec8,m:1,step:5,ex:[0,0,22]},
+ {f:'nut_0',c:0xb9bec8,m:1,step:5,ex:[0,0,-16]},
+ {f:'nut_1',c:0xb9bec8,m:1,step:5,ex:[0,0,-16]},
+ {f:'horn',c:0xf4f4f4,step:6,ex:[16,0,0]}
+];
+const explode0={board:[0,0,34],bracket:[0,0,0],servo:[38,0,0],wires:[38,0,0],m2_0:[56,6,0],m2_1:[56,-6,0],m3_0:[-8,30,24],m3_1:[-8,-30,24],nut_0:[-8,30,-20],nut_1:[-8,-30,-20],horn:[62,0,0]};
+const $=i=>document.getElementById(i);
+const view=$('view'),dots=$('dots');
+let k=0,anim=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+dots.innerHTML=steps.map((s,i)=>`<button aria-label="Step ${i}: ${s.t}">${i}</button>`).join('');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));view.prepend(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,1,2000);
+C.up.set(0,0,1);
+S.add(new THREE.HemisphereLight(0xe8f0ff,0x30384a,.75));
+const L1=new THREE.DirectionalLight(0xffffff,.85);L1.position.set(60,-40,90);S.add(L1);
+const L2=new THREE.DirectionalLight(0xffffff,.35);L2.position.set(-50,60,-60);S.add(L2);
+const O=new THREE.OrbitControls(C,R.domElement);O.enableDamping=true;O.enablePan=false;
+const ro=new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()});ro.observe(view);
+(window.PARTS?Promise.resolve(window.PARTS):fetch('parts.json').then(r=>r.json())).then(d=>{
+ parts.forEach(p=>{
+  let g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(d[p.f].v,3));
+  g.setIndex(d[p.f].f);
+  g=g.toNonIndexed();g.computeVertexNormals();
+  const mat=new THREE.MeshStandardMaterial({color:p.c,metalness:p.m?.6:.05,roughness:p.m?.35:.6,transparent:!!p.op,opacity:p.op||1});
+  p.mesh=new THREE.Mesh(g,mat);S.add(p.mesh);
+ });
+ $('load').remove();go(0,true);
+}).catch(()=>{$('load').textContent='Could not load the 3D parts.'});
+function target(p,i){
+ if(i===0)return{v:true,o:explode0[p.f]};
+ if(i<p.step)return{v:false,o:p.ex};
+ return{v:true,o:[0,0,0]};
+}
+function go(i,first){
+ k=Math.max(0,Math.min(steps.length-1,i));
+ const s0=steps[k],f=k===0?2.1:1.6;
+ const s={...s0,cam:s0.cam.map((c,j)=>s0.at[j]+(c-s0.at[j])*f)};
+ $('count').textContent=`Step ${k} of ${steps.length-1}`;
+ $('title').textContent=s.t;$('text').innerHTML=s.h;
+ $('prev').disabled=k===0;$('next').disabled=k===steps.length-1;
+ $('next').textContent=k===steps.length-1?'Done':'Next step';
+ [...dots.children].forEach((b,j)=>b.setAttribute('aria-current',j===k));
+ const from={},to={};
+ parts.forEach(p=>{
+  if(!p.mesh)return;
+  const t=target(p,k);
+  const start=(k===p.step)?p.ex:(first?t.o:p.mesh.position.toArray());
+  p.mesh.visible=t.v;
+  from[p.f]=start;to[p.f]=t.o;
+  p.mesh.material.emissive.setHex(p.hot===k?0x7a2a00:0x000000);
+ });
+ const c0=C.position.toArray(),a0=O.target.toArray();
+ if(first){C.position.set(...s.cam);O.target.set(...s.at)}
+ anim={t0:performance.now(),d:reduce?0:1100,from,to,c0:first?s.cam:c0,c1:s.cam,a0:first?s.at:a0,a1:s.at};
+}
+const lerp=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+function frame(now){
+ requestAnimationFrame(frame);
+ if(anim){
+  let t=anim.d?Math.min(1,(now-anim.t0)/anim.d):1;const e=t<.5?2*t*t:1-((-2*t+2)**2)/2;
+  parts.forEach(p=>{if(p.mesh&&anim.from[p.f])p.mesh.position.set(...lerp(anim.from[p.f],anim.to[p.f],e))});
+  C.position.set(...lerp(anim.c0,anim.c1,e));O.target.set(...lerp(anim.a0,anim.a1,e));
+  if(t>=1)anim=null;
+ }
+ O.update();R.render(S,C);
+}
+requestAnimationFrame(frame);
+$('prev').addEventListener('click',()=>go(k-1));
+$('next').addEventListener('click',()=>go(k+1));
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b))});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(k+1);if(e.key==='ArrowLeft')go(k-1)});
+$('text').innerHTML=steps[0].h;
+}
+</script>
+<script>
+{
+const rows=[['Plastic','mm³',3091,1317],['Shaft below board bottom','mm',8.35,6.1],['Board edge max from holes','mm',14.8,10.6]];
+document.getElementById('cmp').innerHTML=rows.map(([n,u,a,b])=>{const m=Math.max(a,b);
+ return `<div><p>${n}</p><div class="bar"><span>Cradle</span><i style="width:${a/m*100}%"></i><b>${a} ${u}</b></div><div class="bar u"><span>U-strap</span><i style="width:${b/m*100}%"></i><b>${b} ${u}</b></div></div>`}).join('');
+}
+</script>
+</body>
+</html>

@@ -7,6 +7,12 @@ both with 2x M3 screws 36 mm apart, so one board takes either:
 - **U-strap** (`Servo_SG90_UBracket_M3`): like the N20 metal U bracket, an 8 mm band clamps the servo flat
   against the board bottom. No servo screws, 1317 mm3 of plastic instead of 3091.
 
+| Cradle | U-strap |
+|---|---|
+| ![Cradle assembly](video/sg90_cradle_assembly.gif) | ![U-strap assembly](video/sg90_ustrap_assembly.gif) |
+
+Repository: https://github.com/abourdim/servo_bracket_design
+
 Assembly guide (interactive 3D): https://claude.ai/artifact/78k1MVVofTP91ujaEKR69z
 
 ## Folders
